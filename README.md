@@ -1,32 +1,109 @@
-# React + TypeScript + Vite
+# GitHub Analytical Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A clean, responsive GitHub profile analytics dashboard built with React, TypeScript, Vite, and Tailwind CSS. Search for any GitHub username to view profile details and recently updated repositories.
 
-Currently, two official plugins are available:
+**Live demo:** https://git-hub-analytical-dashboard.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Search GitHub profiles by username
+- View profile image, bio, location, account age, followers, and following
+- Browse the user's 12 most recently updated repositories
+- Track and quickly revisit the five most recent searches
+- Clear search history from local storage
+- Responsive dark interface with loading skeletons and error states
+- Direct links to GitHub profiles and repositories
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the Oxlint configuration
+- React 19
+- TypeScript
+- Vite 8
+- Tailwind CSS 4
+- Oxlint
+- GitHub REST API
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## Getting Started
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+### Prerequisites
+
+- Node.js 20 or newer
+- npm
+
+### Installation
+
+```bash
+git clone https://github.com/Akshayg097/GitHub-Analytical-Dashboard.git
+cd GitHub-Analytical-Dashboard
+npm install
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+### Run Locally
+
+```bash
+npm run dev
+```
+
+Open the local URL shown by Vite, typically `http://localhost:5173`.
+
+### Build for Production
+
+```bash
+npm run build
+```
+
+To preview the production build:
+
+```bash
+npm run preview
+```
+
+## Usage
+
+1. Enter a GitHub username in the search field.
+2. Submit the form to fetch the profile and repositories.
+3. Select a username from the recent-search list to inspect it again.
+4. Use the clear button to remove saved search history.
+
+## Project Structure
+
+```text
+.
+├── public/                  # Static public assets
+├── src/
+│   ├── components/          # Dashboard UI components
+│   ├── assets/              # Application assets
+│   ├── App.jsx              # Main application and GitHub API logic
+│   ├── index.css            # Global styles
+│   └── main.tsx             # React entry point
+├── index.html
+├── package.json
+├── vite.config.ts
+└── tsconfig.json
+```
+
+## API and Rate Limits
+
+The dashboard uses GitHub's public REST API. Unauthenticated requests are subject to GitHub's IP-based rate limits. If the limit is reached, the app displays a message asking you to try again later.
+
+## Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Type-check and create a production build |
+| `npm run lint` | Run Oxlint |
+| `npm run preview` | Preview the production build locally |
+
+## Contributing
+
+Contributions are welcome.
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Commit your changes.
+4. Open a pull request.
+
+## License
+
+No license has been specified for this project.
