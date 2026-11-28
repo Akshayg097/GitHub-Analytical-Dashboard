@@ -5,23 +5,23 @@ export default function SearchHistory({ history, onSelect, onClear }) {
 
   return (
     <div className="flex items-center justify-between gap-2 mt-3 flex-wrap text-xs">
-      <div className="flex items-center gap-2 flex-wrap">
-        <span className="text-slate-400">Recent:</span>
+      <div className="flex items-center gap-1.5 flex-wrap">
+        <span className="text-zinc-500">Recent:</span>
         {history.map((item) => (
           <button
             key={item}
             onClick={() => onSelect(item)}
-            className="bg-slate-800 hover:bg-slate-700 text-blue-400 px-3 py-1 rounded-full border border-slate-700 transition-colors"
+            className="minimal-pill px-2.5 py-1 text-zinc-300 hover:text-white transition-colors cursor-pointer"
           >
             {item}
           </button>
         ))}
       </div>
-      <button 
-        onClick={onClear} 
-        className="text-slate-500 hover:text-red-400 transition-colors"
+      <button
+        onClick={onClear}
+        className="text-zinc-500 hover:text-zinc-300 transition-colors cursor-pointer"
       >
-        Clear History
+        Clear
       </button>
     </div>
   );
